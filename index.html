@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Validation Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+        body {
+            font-family: 'Share Tech Mono', monospace;
+            background-color: #000000;
+            color: #00ff41;
+            text-shadow: 0 0 5px #00ff41, 0 0 10px #00ff41;
+        }
+        .matrix-glow {
+            box-shadow: 0 0 5px #00ff41, 0 0 15px #00ff41, 0 0 25px #00ff41 inset;
+        }
+        .matrix-border {
+            border: 1px solid #00ff41;
+        }
+        .status-secure { color: #00ff41; }
+        .status-warning { color: #f7b500; }
+        .status-critical { color: #ff0000; }
+        .glitch {
+            animation: glitch 1.5s linear infinite;
+        }
+        @keyframes glitch {
+            2%,64% { transform: translate(2px,0) skew(0deg); }
+            4%,60% { transform: translate(-2px,0) skew(0deg); }
+            62% { transform: translate(0,0) skew(5deg); }
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+    <div class="container mx-auto max-w-7xl">
+        <header class="matrix-border bg-black/50 p-4 mb-8 text-center">
+            <h1 class="text-2xl sm:text-4xl font-bold glitch">
+                <span class="text-green-400">[</span> SECURITY VALIDATION DASHBOARD <span class="text-green-400">]</span>
+            </h1>
+            <p class="text-sm sm:text-base text-green-300 mt-2">System Status: ONLINE | Threat Level: LOW</p>
+        </header>
+
+        <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Card 1: Password Policy -->
+            <div class="matrix-border matrix-glow bg-gray-900/50 p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-bold">Password Policy</h2>
+                    <span class="status-secure font-bold">[SECURE]</span>
+                </div>
+                <p class="text-green-200">All user accounts comply with the new complexity requirements (12+ chars, special, numeric).</p>
+                <div class="mt-4 text-xs text-green-500">Last Check: <span id="time-1"></span></div>
+            </div>
+
+            <!-- Card 2: 2FA Status -->
+            <div class="matrix-border matrix-glow bg-gray-900/50 p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-bold">2FA Enforcement</h2>
+                    <span class="status-secure font-bold">[SECURE]</span>
+                </div>
+                <p class="text-green-200">Multi-Factor Authentication is enabled and enforced for all privileged accounts.</p>
+                <div class="mt-4 text-xs text-green-500">Last Check: <span id="time-2"></span></div>
+            </div>
+
+            <!-- Card 3: API Key Validation -->
+            <div class="matrix-border matrix-glow bg-gray-900/50 p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-bold">API Key Integrity</h2>
+                    <span class="status-warning font-bold">[WARNING]</span>
+                </div>
+                <p class="text-yellow-400">2 keys are set to expire in the next 48 hours. Rotation is recommended.</p>
+                <div class="mt-4 text-xs text-yellow-600">Last Check: <span id="time-3"></span></div>
+            </div>
+
+            <!-- Card 4: Firewall Rules -->
+            <div class="matrix-border matrix-glow bg-gray-900/50 p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-bold">Firewall Ruleset</h2>
+                    <span class="status-secure font-bold">[SECURE]</span>
+                </div>
+                <p class="text-green-200">Ingress/Egress rules are consistent with the latest security policy. No unauthorized ports open.</p>
+                <div class="mt-4 text-xs text-green-500">Last Check: <span id="time-4"></span></div>
+            </div>
+
+            <!-- Card 5: Database Encryption -->
+            <div class="matrix-border matrix-glow bg-gray-900/50 p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-bold">DB Encryption</h2>
+                    <span class="status-secure font-bold">[SECURE]</span>
+                </div>
+                <p class="text-green-200">All production databases are using AES-256 encryption at rest.</p>
+                <div class="mt-4 text-xs text-green-500">Last Check: <span id="time-5"></span></div>
+            </div>
+
+            <!-- Card 6: Intrusion Detection System -->
+            <div class="matrix-border matrix-glow bg-gray-900/50 p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-bold">Intrusion Detection</h2>
+                    <span class="status-critical font-bold">[CRITICAL]</span>
+                </div>
+                <p class="text-red-500">Anomalous activity detected from IP 192.168.1.101. Automatic block initiated. Investigation required.</p>
+                <div class="mt-4 text-xs text-red-600">Last Check: <span id="time-6"></span></div>
+            </div>
+        </main>
+
+        <footer class="mt-8 text-center text-xs text-green-700">
+            <p>// C# LOGIC PROCESSOR EMULATED ON FRONTEND //</p>
+            <p>Developed on Debian Linux Environment</p>
+        </footer>
+    </div>
+
+    <script>
+        // Simple script to update timestamps to look dynamic
+        document.addEventListener('DOMContentLoaded', function () {
+            const now = new Date();
+            for (let i = 1; i <= 6; i++) {
+                const el = document.getElementById(`time-${i}`);
+                if (el) {
+                    const randomMinutes = Math.floor(Math.random() * 10);
+                    const checkTime = new Date(now.getTime() - randomMinutes * 60000);
+                    el.textContent = checkTime.toISOString().slice(0, 19).replace('T', ' ');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
